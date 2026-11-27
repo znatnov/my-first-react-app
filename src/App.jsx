@@ -1,11 +1,12 @@
-import DiscountCalculator from "./components/DiscountCalculator/DiscountCalculator";
+import DiscountCalculator from './components/DiscountCalculator/DiscountCalculator.jsx'
+import CatalogPage from './pages/CatalogPage.jsx'
+import './labs.css'
 
-function App() {
+export default function App() {
   return (
-    <div className="app">
+    <>
+      <CatalogPage />
       <DiscountCalculator />
-    </div>
-  );
+    </>
+  )
 }
-
-export default App;
