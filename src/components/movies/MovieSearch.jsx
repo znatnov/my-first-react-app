@@ -14,7 +14,7 @@ function readHistory() {
   }
 }
 
-export default function MovieSearch({ query, page, onSearch }) {
+export default function MovieSearch({ query, page, onSearch, linkToDetails = false }) {
   const [draft, setDraft] = useState(query)
   const [years, setYears] = useState({ from: '', to: '' })
   const [validation, setValidation] = useState('')
@@ -106,7 +106,9 @@ export default function MovieSearch({ query, page, onSearch }) {
             {invalidYears && <p id="movie-year-error" className="lab-error" role="alert">Год «от» должен быть не больше года «до».</p>}
           </fieldset>
           {!invalidYears && (filtered.length > 0
-            ? <div className="lab-grid">{filtered.map(movie => <MovieCard key={movie.imdbID} movie={movie} />)}</div>
+            ? <div className="lab-grid">{filtered.map(movie => (
+              <MovieCard key={movie.imdbID} movie={movie} linkToDetails={linkToDetails} />
+            ))}</div>
             : <p className="lab-notice" role="status">На этой странице нет фильмов за выбранные годы.</p>)}
         </>
       )}

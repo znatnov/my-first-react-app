@@ -16,20 +16,20 @@
 }
 
 /* --- Поля --- */
-.field {
+.calculator-wrapper .field {
   margin-bottom: 20px;
   display: flex;
   flex-direction: column;
 }
 
-.field__label {
+.calculator-wrapper .field__label {
   margin-bottom: 6px;
   font-size: 14px;
   font-weight: 600;
   color: #333;
 }
 
-.field__input {
+.calculator-wrapper .field__input {
   padding: 10px 12px;
   font-size: 15px;
   border: 2px solid #d0d5dd;
@@ -40,16 +40,16 @@
   background: #fff;
 }
 
-.field__input:focus {
+.calculator-wrapper .field__input:focus {
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
-.field__input--error {
+.calculator-wrapper .field__input--error {
   border-color: #ef4444;
 }
 
-.field__select {
+.calculator-wrapper .field__select {
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4l3 3 3-3' stroke='%23666' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
@@ -59,7 +59,7 @@
 }
 
 /* --- Текст ошибки --- */
-.field__error {
+.calculator-wrapper .field__error {
   margin-top: 4px;
   font-size: 13px;
   color: #ef4444;

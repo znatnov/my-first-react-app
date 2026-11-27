@@ -1,17 +1,16 @@
-import styles from './Header.module.css';
+import { Nav } from '../Nav/Nav.jsx'
+import styles from './header.module.css'
 
-export function Header() {
+export function Header({ articlesCount }) {
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        <h1 className={styles.title}>DevBlog</h1>
-        <nav>
-          <ul className={styles.navList}>
-            <li><a href="#articles" className={styles.navLink}>Статьи</a></li>
-            <li><a href="#about" className={styles.navLink}>О блоге</a></li>
-          </ul>
-        </nav>
+        <div>
+          <h1 className={styles.title}>DevBlog</h1>
+          <p>Статей: {articlesCount}</p>
+        </div>
+        <Nav />
       </div>
     </header>
-  );
+  )
 }

@@ -3,7 +3,7 @@ import styles from './ArticleList.module.css';
 
 export function ArticleList({ articles }) {
   return (
-    <main className={styles.main}>
+    <section className={styles.main} id="articles">
       <div className={styles.container}>
         <h2 className={styles.heading}>Последние статьи</h2>
         {articles.length === 0 ? (
@@ -16,6 +16,6 @@ export function ArticleList({ articles }) {
           </div>
         )}
       </div>
-    </main>
+    </section>
   );
 }
