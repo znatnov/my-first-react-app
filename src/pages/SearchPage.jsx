@@ -18,7 +18,7 @@ export default function SearchPage() {
   return (
     <main className="lab-page lab-stack">
       <div><h1>Поиск фильмов</h1><p className="lab-muted">Результатами можно поделиться по ссылке</p></div>
-      <MovieSearch key={query} query={query} page={page} onSearch={updateSearch} linkToDetails />
+      <MovieSearch query={query} page={page} onSearch={updateSearch} linkToDetails />
     </main>
   )
 }

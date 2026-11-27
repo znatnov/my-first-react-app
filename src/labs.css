@@ -10,6 +10,18 @@
 .lab-stack { display: grid; gap: 1rem; }
 .lab-muted { color: #4c5a6d; }
 .lab-error { color: #a1192c; }
+.lab-loading { display: flex; align-items: center; gap: .55rem; }
+.lab-loading::before {
+  content: "";
+  flex: 0 0 .95rem;
+  height: .95rem;
+  border: 2px solid #aed3cc;
+  border-top-color: #07675f;
+  border-radius: 50%;
+  animation: lab-spin .75s linear infinite;
+}
+@keyframes lab-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .lab-loading::before { animation: none; } }
 .lab-panel, .lab-notice, .lab-card {
   background: #fff;
   border: 1px solid #d8e1ea;

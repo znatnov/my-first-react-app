@@ -15,7 +15,7 @@ export default function MovieCard({ movie, linkToDetails = false }) {
       <div className="lab-card-body">
         <h2>{title}</h2>
         <p className="lab-muted">{movie.Year}</p>
-        {details.status === 'loading' && <p className="lab-muted" role="status">Загрузка описания…</p>}
+        {details.status === 'loading' && <p className="lab-muted lab-loading" role="status">Загрузка описания…</p>}
         {details.status === 'error' && <p className="lab-muted">Не удалось загрузить описание.</p>}
         {details.status === 'success' && <p>{plot && plot !== 'N/A' ? plot : 'Описание отсутствует.'}</p>}
       </div>

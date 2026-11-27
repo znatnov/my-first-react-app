@@ -7,6 +7,7 @@ export default function ProductList() {
   const [request, setRequest] = useState({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
   const [filters, setFilters] = useState({ categories: [] })
+  const [selection, setSelection] = useState(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -24,11 +25,24 @@ export default function ProductList() {
         }
       }
     }
-    loadProducts()
+    queueMicrotask(() => {
+      if (!controller.signal.aborted) loadProducts()
+    })
     return () => controller.abort()
   }, [attempt])
 
-  if (request.status === 'loading') return <p className="lab-notice" role="status">Загрузка товаров…</p>
+  useEffect(() => {
+    if (request.status !== 'success') return
+    const items = request.products.filter(product => (
+      (filters.categories.length === 0 || filters.categories.includes(product.category))
+      && product.price >= (filters.min ?? 0)
+      && product.price <= (filters.max ?? Infinity)
+    ))
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- По заданию каталог пересчитывает фильтры в отдельном useEffect.
+    setSelection({ request, items })
+  }, [request, filters])
+
+  if (request.status === 'loading') return <p className="lab-notice lab-loading" role="status">Загрузка товаров…</p>
   if (request.status === 'error') {
     return (
       <div className="lab-notice lab-stack">
@@ -44,20 +58,17 @@ export default function ProductList() {
   const { products } = request
   const categories = [...new Set(products.map(product => product.category))]
   const ceiling = Math.max(1, Math.ceil(Math.max(...products.map(product => product.price), 0)))
-  const shown = products.filter(product => (
-    (filters.categories.length === 0 || filters.categories.includes(product.category))
-    && product.price >= (filters.min ?? 0)
-    && product.price <= (filters.max ?? Infinity)
-  ))
+  const shown = selection?.request === request ? selection.items : null
 
   return (
     <section className="lab-stack" aria-label="Товары и фильтры">
       <Filters categories={categories} ceiling={ceiling} onApply={setFilters} />
       <p className="lab-muted" role="status">
-        {shown.length ? `Найдено товаров: ${shown.length} из ${products.length}` : 'Товары не найдены.'}
+        {shown === null ? 'Применение фильтров…'
+          : shown.length ? `Найдено товаров: ${shown.length} из ${products.length}` : 'Товары не найдены.'}
       </p>
       <div className="lab-grid">
-        {shown.map(product => (
+        {shown?.map(product => (
           <ProductCard key={product.id} product={product}
             categoryLabel={categoryLabels[product.category] ?? product.category} />
         ))}

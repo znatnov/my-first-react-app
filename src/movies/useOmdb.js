@@ -1,28 +1,33 @@
-import { useEffect, useState } from 'react'
-import { getOmdb, hasOmdbKey, missingKeyMessage } from './omdb.js'
+import { useEffect, useMemo, useState } from 'react'
+import { hasOmdbKey, missingKeyMessage, subscribeOmdb } from './omdb.js'
 
 export default function useOmdb(params, revision = 0) {
   const queryString = params ? new URLSearchParams(params).toString() : ''
+  const request = useMemo(() => ({ queryString, revision }), [queryString, revision])
   const [result, setResult] = useState(null)
 
   useEffect(() => {
-    if (!queryString || !hasOmdbKey) return
-    const controller = new AbortController()
+    if (!request.queryString || !hasOmdbKey) return
+    const { promise, release } = subscribeOmdb(request.queryString)
+    let active = true
 
-    getOmdb(queryString, controller.signal).then(data => {
-      if (!controller.signal.aborted) setResult({ queryString, revision, status: 'success', data })
+    promise.then(data => {
+      if (active) setResult({ request, status: 'success', data })
     }).catch(error => {
-      if (!controller.signal.aborted) {
+      if (active) {
         const message = error instanceof TypeError ? 'Не удалось связаться с OMDb. Проверьте подключение.' : error.message
-        setResult({ queryString, revision, status: 'error', message })
+        setResult({ request, status: 'error', message })
       }
     })
 
-    return () => controller.abort()
-  }, [queryString, revision])
+    return () => {
+      active = false
+      release()
+    }
+  }, [request])
 
   if (!queryString) return { status: 'idle' }
   if (!hasOmdbKey) return { status: 'error', message: missingKeyMessage }
-  if (result?.queryString === queryString && result.revision === revision) return result
+  if (result?.request === request) return result
   return { status: 'loading' }
 }

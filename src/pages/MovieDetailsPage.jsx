@@ -28,7 +28,7 @@ export default function MovieDetailsPage() {
       }}>← Назад</button></div>
       <h1>{movie?.Title ?? 'О фильме'}</h1>
       {!validId && <p className="lab-notice lab-error" role="alert">Некорректный IMDb ID.</p>}
-      {result.status === 'loading' && <p className="lab-notice" role="status">Загрузка сведений о фильме…</p>}
+      {result.status === 'loading' && <p className="lab-notice lab-loading" role="status">Загрузка сведений о фильме…</p>}
       {result.status === 'error' && <p className="lab-notice lab-error" role="alert">{result.message}</p>}
       {movie && (
         <section className="lab-panel lab-details" aria-label="Сведения о фильме">

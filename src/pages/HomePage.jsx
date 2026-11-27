@@ -11,7 +11,7 @@ export default function HomePage() {
     <main className="lab-page lab-stack">
       <div><h1>Подборка фильмов</h1><p className="lab-muted">Фильмы по запросу Marvel в OMDb</p></div>
       <div><Link to="/search" className="lab-button">Перейти к поиску</Link></div>
-      {result.status === 'loading' && <p className="lab-notice" role="status">Загрузка подборки…</p>}
+      {result.status === 'loading' && <p className="lab-notice lab-loading" role="status">Загрузка подборки…</p>}
       {result.status === 'error' && <p className="lab-notice lab-error" role="alert">{result.message}</p>}
       {result.status === 'success' && (movies.length
         ? <div className="lab-grid">{movies.map(movie => <MovieCard key={movie.imdbID} movie={movie} linkToDetails />)}</div>

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Link, Route, Routes } from 'react-router-dom'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import './labs.css'
 
@@ -23,10 +23,17 @@ function NotFoundPage() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  const movieRoute = ['/', '/lab-6', '/search'].includes(pathname) || pathname.startsWith('/movie/')
+
   return (
     <>
       <Navbar />
-      <Suspense fallback={<main className="lab-page"><p className="lab-notice" role="status">Загрузка страницы…</p></main>}>
+      <Suspense fallback={
+        <main className="lab-page">
+          <p className={movieRoute ? 'lab-notice lab-loading' : 'lab-notice'} role="status">Загрузка страницы…</p>
+        </main>
+      }>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/search" element={<SearchPage />} />

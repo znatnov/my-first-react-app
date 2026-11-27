@@ -1,5 +1,4 @@
 import { useState } from 'react'
-
 import { categoryLabels } from './categories.js'
 
 export default function Filters({ categories, ceiling, onApply }) {
@@ -17,13 +16,16 @@ export default function Filters({ categories, ceiling, onApply }) {
     const min = prices.min === '' ? undefined : Number(prices.min)
     const max = prices.max === '' ? undefined : Number(prices.max)
     const nextErrors = {}
-    if (min !== undefined && (!Number.isFinite(min) || min < 0)) {
+    const { elements } = event.currentTarget
+    if (elements.namedItem('price-min').validity.badInput
+      || (min !== undefined && (!Number.isFinite(min) || min < 0))) {
       nextErrors.min = 'Укажите неотрицательную цену.'
     }
-    if (max !== undefined && (!Number.isFinite(max) || max < 0)) {
+    if (elements.namedItem('price-max').validity.badInput
+      || (max !== undefined && (!Number.isFinite(max) || max < 0))) {
       nextErrors.max = 'Укажите неотрицательную цену.'
     }
-    if (!nextErrors.min && !nextErrors.max && min > max) {
+    if (!nextErrors.min && !nextErrors.max && min !== undefined && max !== undefined && min > max) {
       nextErrors.min = 'Цена «от» должна быть меньше цены «до» или равна ей.'
       nextErrors.max = 'Проверьте верхнюю границу.'
     }
@@ -63,7 +65,7 @@ export default function Filters({ categories, ceiling, onApply }) {
               aria-invalid={Boolean(errors[bound])}
               aria-describedby={errors[bound] ? `price-error-${bound}` : undefined}
               onChange={event => changePrice(bound, event.target.value)} />
-            <input aria-label={`${label}, ползунок`} type="range" min="0" max={ceiling}
+            <input aria-label={`${label}, ползунок`} type="range" min="0" max={ceiling} step="0.01"
               value={prices[bound] === '' ? fallback : prices[bound]}
               onChange={event => changePrice(bound, event.target.value)} />
             {errors[bound] && <p className="lab-error" id={`price-error-${bound}`}>{errors[bound]}</p>}
