@@ -1,16 +1,51 @@
-# React + Vite
+# Лабораторные работы по веб-программированию
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Учебный проект на React, Vite и JavaScript. Все работы доступны из верхнего меню.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```powershell
+npm ci
+Copy-Item .env.example .env.local
+npm run dev
+```
 
-## React Compiler
+Откройте адрес, который покажет Vite. Для каталога и фильмов нужен доступ к внешним API.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Для работ №6 и №7 получите ключ на [OMDb](https://www.omdbapi.com/apikey.aspx), активируйте его по ссылке из письма и укажите в `.env.local`.
 
-## Expanding the ESLint configuration
+```dotenv
+VITE_OMDB_API_KEY=ваш_ключ
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Перезапустите Vite после изменения файла. При пустом ключе страницы фильмов показывают подсказку. `.env.local` игнорируется Git. Vite передаёт переменные с префиксом `VITE_` в клиентскую сборку. Используйте свой ключ для локальной демонстрации.
+
+## Маршруты
+
+| Работа | Маршруты | Что проверить |
+| --- | --- | --- |
+| №1 | `/lab-1` | Карточки DevBlog, адаптивный Flexbox и счётчик статей |
+| №2 | `/lab-2` | CSS Grid, боковая панель, поиск, теги и добавление статьи |
+| №3 | `/lab-3` | Блог и форма обратной связи с валидацией |
+| №4 | `/lab-4` | Калькулятор скидок по категориям и расчёт НДС |
+| №5 | `/catalog` | Выбор нескольких категорий, два ползунка цены, применение и сброс фильтров |
+| №6 | `/lab-6` | Поиск по кнопке и Enter, постеры и описания, страницы результатов, диапазон лет, пять недавних запросов |
+| №7 | `/`, `/search?q=Matrix`, `/movie/:id` | Автоматическая подборка, ссылка на поиск, полная карточка фильма, возврат и страница 404 |
+| №8 | `/todos` | Добавление, редактирование двойным кликом или кнопкой, отметка и удаление задач, фильтры, счётчик и очистка выполненных |
+
+## К защите
+
+- **№5.** `ProductList` загружает Fake Store API через `fetch` в `useEffect`. Функция очистки отменяет запрос через `AbortController`. `Filters` хранит черновик, проверяет обе границы и передаёт их после применения. Список вычисляется из товаров и применённых фильтров при рендере.
+- **№6.** Поиск переключает состояния `idle`, `loading`, `error` и `success`. В API передаются название и номер страницы. Карточки запрашивают короткий сюжет по `imdbID` и показывают состояние загрузки отдельно. Диапазон лет применяется к текущей странице. История сохраняется в `localStorage`.
+- **№7.** `BrowserRouter` переключает страницы через `Routes`, а `NavLink` выделяет активный пункт меню. `useSearchParams` хранит запрос и номер страницы в URL. Карточка передаёт предварительные данные через `Link`. Страница фильма читает их через `useLocation`, берёт ID из `useParams` и независимо загружает полный сюжет, поэтому открывается и по прямой ссылке. `useNavigate` возвращает к предыдущему экрану после перехода из карточки. Страницы загружаются через `React.lazy` и `Suspense`.
+- **№8.** `TodoPage` хранит список и фильтр в `useState` и передаёт дочерним компонентам данные и обработчики. Ленивый инициализатор читает сохранённые задачи, а `useEffect` записывает обновления. Фильтрация вычисляется при рендере.
+
+## Проверка и сборка
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+На статическом хостинге с `BrowserRouter` настройте выдачу `index.html` для клиентских маршрутов.

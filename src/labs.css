@@ -111,6 +111,21 @@
 .legacy-blog-sidebar nav { display: grid; gap: .5rem; }
 .legacy-blog-footer { grid-area: footer; padding: 1rem; background: #e3ebf2; }
 .lab-page .calculator-wrapper { padding: clamp(.85rem, 5vw, 2rem); }
+.lab-todo-page { max-width: 48rem; }
+.lab-todo-input { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .7rem; }
+.lab-todo-input > button { align-self: start; margin-top: 1.8rem; }
+.lab-todo-list { gap: .6rem; list-style: none; }
+.lab-todo-item, .lab-todo-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+}
+.lab-todo-text { display: flex; align-items: baseline; gap: .65rem; min-width: 0; }
+.lab-todo-text span { overflow-wrap: anywhere; }
+.lab-todo-completed { text-decoration: line-through; color: #4c5a6d; }
+.lab-todo-editor { width: 100%; }
 
 @media (max-width: 48rem) {
   .lab2-layout { grid-template-columns: 1fr; grid-template-areas: "header" "main" "sidebar" "footer"; }
@@ -121,4 +136,7 @@
 @media (max-width: 34rem) {
   .lab-details { grid-template-columns: 1fr; }
   .lab-details .lab-poster { max-width: 13rem; margin-inline: auto; }
+  .lab-todo-input { grid-template-columns: 1fr; justify-items: start; }
+  .lab-todo-input .lab-control { width: 100%; }
+  .lab-todo-input > button { margin-top: 0; }
 }

@@ -8,6 +8,7 @@ const SearchPage = lazy(() => import('./pages/SearchPage.jsx'))
 const MovieDetailsPage = lazy(() => import('./pages/MovieDetailsPage.jsx'))
 const MovieSearchLab = lazy(() => import('./pages/MovieSearchLab.jsx'))
 const CatalogPage = lazy(() => import('./pages/CatalogPage.jsx'))
+const TodoPage = lazy(() => import('./pages/TodoPage.jsx'))
 const DevBlogPage = lazy(() => import('./pages/DevBlogPage.jsx'))
 const DiscountCalculator = lazy(() => import('./components/DiscountCalculator/DiscountCalculator.jsx'))
 
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="/lab-4" element={<main className="lab-page"><DiscountCalculator /></main>} />
           <Route path="/catalog" element={<CatalogPage />} />
           <Route path="/lab-6" element={<MovieSearchLab />} />
+          <Route path="/todos" element={<TodoPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
