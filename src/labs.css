@@ -62,3 +62,13 @@
 .lab-product-image { height: 10rem; display: grid; place-items: center; background: #edf2f5; padding: .75rem; }
 .lab-product-image img { display: block; width: 100%; height: 8.5rem; object-fit: contain; mix-blend-mode: multiply; }
 .lab-price { font-weight: 700; color: #075a55; }
+.lab-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  background: #e3ebf2;
+}
+.lab-poster-empty { display: grid; place-items: center; color: #4c5a6d; text-align: center; }
+.lab-year-filters { min-width: 0; }
+.lab-year-filters legend { padding-inline: .35rem; font-weight: 600; }
