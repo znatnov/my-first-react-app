@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import TodoForm from '../components/todos/TodoForm.jsx'
-import TodoFilters from '../components/todos/TodoFilters.jsx'
-import TodoList from '../components/todos/TodoList.jsx'
+import TodoForm from './components/todos/TodoForm.jsx'
+import TodoFilters from './components/todos/TodoFilters.jsx'
+import TodoList from './components/todos/TodoList.jsx'
 
 const storageKey = 'web-labs:todos'
 
@@ -17,7 +17,7 @@ function loadTodos() {
   }
 }
 
-export default function TodoPage() {
+export default function App() {
   const [todos, setTodos] = useState(loadTodos)
   const [filter, setFilter] = useState('all')
 

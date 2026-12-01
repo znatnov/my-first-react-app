@@ -7,7 +7,6 @@ const links = [
   ['/lab-4', '№4 Калькулятор'],
   ['/catalog', '№5 Каталог'],
   ['/lab-6', '№6 OMDb'],
-  ['/todos', '№8 Задачи'],
 ]
 
 export default function Navbar() {
