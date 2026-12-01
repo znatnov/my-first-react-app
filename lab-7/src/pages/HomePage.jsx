@@ -14,7 +14,7 @@ export default function HomePage() {
       {result.status === 'loading' && <p className="lab-notice lab-loading" role="status">Загрузка подборки…</p>}
       {result.status === 'error' && <p className="lab-notice lab-error" role="alert">{result.message}</p>}
       {result.status === 'success' && (movies.length
-        ? <div className="lab-grid">{movies.map(movie => <MovieCard key={movie.imdbID} movie={movie} linkToDetails />)}</div>
+        ? <div className="lab-grid">{movies.map(movie => <MovieCard key={movie.imdbID} movie={movie} />)}</div>
         : <p className="lab-notice" role="status">Подборка пуста.</p>)}
     </main>
   )
